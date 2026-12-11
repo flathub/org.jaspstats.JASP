@@ -13,7 +13,7 @@
     "--share=network",
     "--filesystem=home",
     "--device=dri",
-    "--require-version=1.12.0" 
+    "--require-version=1.12.0"
   ],
   "build-options": {
     "cxxflags": "-O2 -g -Wno-error",
@@ -80,7 +80,10 @@
     },
     {
       "name": "r",
-      "config-opts": ["--enable-R-shlib", "--libdir=/app/lib64"],
+      "config-opts": [
+        "--enable-R-shlib",
+        "--libdir=/app/lib64"
+      ],
       "build-options": {
         "env": {
           "CXX11": "g++",
@@ -92,8 +95,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://cran.r-project.org/src/base/R-4/R-4.66.2.tar.gz",
-          "sha256": "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
+          "url": "https://cran.r-project.org/src/base/R-4/R-4.6.2.tar.gz",
+          "sha256": "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
         }
       ]
     },
@@ -120,8 +123,8 @@
       "sources": [
         {
           "type": "archive",
-          "sha256": "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2",
-          "url": "https://downloadsdownloads.sourceforgesourceforge.netnet/project/mcmc-jags/JAGS/5.x/Sourceproject/mcmc-jags/JAGS/5.x/Source/JAGS-5.05.0.3.tar.gz"
+          "sha256": "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2",
+          "url": "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.3.tar.gz"
         }
       ]
     },
@@ -148,7 +151,9 @@
           "sha256": "26e08ab7fe4c70aca35d68ec5391f7af4101a3250ede763064c5d3ff5b387675"
         }
       ],
-      "build-commands": ["./install.sh"]
+      "build-commands": [
+        "./install.sh"
+      ]
     },
     {
       "name": "readstat",
@@ -211,7 +216,9 @@
           "url": "https://github.com/jasp-stats/jasp-desktop.git"
         }
       ],
-      "post-install": ["chmod -R u+w ./"]
+      "post-install": [
+        "chmod -R u+w ./"
+      ]
     }
   ]
 }
