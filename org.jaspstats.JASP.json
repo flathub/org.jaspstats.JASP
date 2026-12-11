@@ -36,7 +36,7 @@
       "GIT_DISCOVERY_ACROSS_FILESYSTEM": "true",
       "PREFIX": "/app",
       "R_HOME": "/app/lib64/R/",
-      "SOURCE_DATE_EPOCH": "1793752986"
+      "SOURCE_DATE_EPOCH": "1796982120"
     }
   },
   "modules": [
@@ -93,8 +93,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://cran.r-project.org/src/base/R-4/R-4.5.2.tar.gz",
-          "sha256": "0d71ff7106ec69cd7c67e1e95ed1a3cee355880931f2eb78c530014a9e379f20"
+          "url": "https://cran.r-project.org/src/base/R-4/R-4.6.2.tar.gz",
+          "sha256": "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
         }
       ]
     },
@@ -121,8 +121,8 @@
       "sources": [
         {
           "type": "archive",
-          "sha256": "f9258355b5e9eb13bd33c5fa720f0cbebacea7d0a4a42b71b0fb14501ee14229",
-          "url": "https://static.jasp-stats.org/RPkgs/JAGS-4.3.1.tar.gz"
+          "sha256": "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2",
+          "url": "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.3.tar.gz"
         }
       ]
     },
