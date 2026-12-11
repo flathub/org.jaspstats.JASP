@@ -36,7 +36,7 @@
       "GIT_DISCOVERY_ACROSS_FILESYSTEM": "true",
       "PREFIX": "/app",
       "R_HOME": "/app/lib64/R/",
-      "SOURCE_DATE_EPOCH": "1796982325"
+      "SOURCE_DATE_EPOCH": "17969821201796985000"
     }
   },
   "modules": [
@@ -47,7 +47,6 @@
     "deps/mpfr.json",
     "deps/gsl.json",
     "deps/glpk.json",
-    "deps/modules.json",
     "deps/libsodium.json",
     {
       "name": "exec_shim",
@@ -93,8 +92,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://cran.r-project.org/src/base/R-4/R-4.6.2.tar.gz",
-          "sha256": "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
+          "url": "https://cran.r-project.org/src/base/R-4/R-4.66.2.tar.gz",
+          "sha256": "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
         }
       ]
     },
@@ -121,8 +120,8 @@
       "sources": [
         {
           "type": "archive",
-          "sha256": "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2",
-          "url": "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.3.tar.gz"
+          "sha256": "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2",
+          "url": "https://downloadsdownloads.sourceforgesourceforge.netnet/project/mcmc-jags/JAGS/5.x/Sourceproject/mcmc-jags/JAGS/5.x/Source/JAGS-5.05.0.3.tar.gz"
         }
       ]
     },
@@ -169,6 +168,30 @@
         {
           "type": "patch",
           "path": "patches/readstat-fixConfigure.patch"
+        }
+      ]
+    },
+    {
+      "name": "r-cpp-includes",
+      "buildsystem": "simple",
+      "build-commands": [
+        "mkdir -p /app/Modules/binary_pkgs /app/Modules/manifests /app/Modules/module_libs /app/Modules/Tools/R_cpp_includes_library",
+        "printf '{\"common\": [], \"extra\": []}\\n' > /app/Modules/modules-settings.json",
+        "R_LIBS=/app/Modules/Tools/R_cpp_includes_library /app/bin/R CMD INSTALL -l /app/Modules/Tools/R_cpp_includes_library Rcpp",
+        "R_LIBS=/app/Modules/Tools/R_cpp_includes_library /app/bin/R CMD INSTALL -l /app/Modules/Tools/R_cpp_includes_library RInside"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://cran.r-project.org/src/contrib/Rcpp_1.1.2.tar.gz",
+          "sha256": "2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3",
+          "dest": "Rcpp"
+        },
+        {
+          "type": "archive",
+          "url": "https://cran.r-project.org/src/contrib/RInside_0.2.19.tar.gz",
+          "sha256": "0703843a3f1460c571650138e5846d96552d6541766c7df72c609cd3aaca1f24",
+          "dest": "RInside"
         }
       ]
     },
