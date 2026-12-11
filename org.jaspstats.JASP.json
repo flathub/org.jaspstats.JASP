@@ -1,10 +1,10 @@
 {
   "app-id": "org.jaspstats.JASP",
   "runtime": "org.kde.Platform",
-  "runtime-version": "6.10",
+  "runtime-version": "6.11",
   "sdk": "org.kde.Sdk",
   "base": "io.qt.qtwebengine.BaseApp",
-  "base-version": "6.10",
+  "base-version": "6.11",
   "command": "exec_shim",
   "finish-args": [
     "--socket=wayland",
@@ -36,7 +36,7 @@
       "GIT_DISCOVERY_ACROSS_FILESYSTEM": "true",
       "PREFIX": "/app",
       "R_HOME": "/app/lib64/R/",
-      "SOURCE_DATE_EPOCH": "1781025763"
+      "SOURCE_DATE_EPOCH": "1796986853"
     }
   },
   "modules": [
@@ -47,7 +47,6 @@
     "deps/mpfr.json",
     "deps/gsl.json",
     "deps/glpk.json",
-    "deps/modules.json",
     "deps/libsodium.json",
     {
       "name": "exec_shim",
@@ -81,7 +80,10 @@
     },
     {
       "name": "r",
-      "config-opts": ["--enable-R-shlib", "--libdir=/app/lib64"],
+      "config-opts": [
+        "--enable-R-shlib",
+        "--libdir=/app/lib64"
+      ],
       "build-options": {
         "env": {
           "CXX11": "g++",
@@ -93,8 +95,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://cran.r-project.org/src/base/R-4/R-4.5.2.tar.gz",
-          "sha256": "0d71ff7106ec69cd7c67e1e95ed1a3cee355880931f2eb78c530014a9e379f20"
+          "url": "https://cran.r-project.org/src/base/R-4/R-4.6.2.tar.gz",
+          "sha256": "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00"
         }
       ]
     },
@@ -121,8 +123,8 @@
       "sources": [
         {
           "type": "archive",
-          "sha256": "f9258355b5e9eb13bd33c5fa720f0cbebacea7d0a4a42b71b0fb14501ee14229",
-          "url": "https://static.jasp-stats.org/RPkgs/JAGS-4.3.1.tar.gz"
+          "sha256": "008af6ef47bc0e4407fc038f25f77dcb8c2fc561f93cd566f0a7411eab5f00a2",
+          "url": "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/5.x/Source/JAGS-5.0.3.tar.gz"
         }
       ]
     },
@@ -149,7 +151,9 @@
           "sha256": "26e08ab7fe4c70aca35d68ec5391f7af4101a3250ede763064c5d3ff5b387675"
         }
       ],
-      "build-commands": ["./install.sh"]
+      "build-commands": [
+        "./install.sh"
+      ]
     },
     {
       "name": "readstat",
@@ -173,15 +177,26 @@
       ]
     },
     {
-      "name": "qt6-qthttpserver",
-      "buildsystem": "cmake-ninja",
-      "builddir": true,
+      "name": "r-cpp-includes",
+      "buildsystem": "simple",
+      "build-commands": [
+        "mkdir -p /app/Modules/binary_pkgs /app/Modules/manifests /app/Modules/module_libs /app/Modules/Tools/R_cpp_includes_library",
+        "printf '{\"common\": [], \"extra\": []}\\n' > /app/Modules/modules-settings.json",
+        "R_LIBS=/app/Modules/Tools/R_cpp_includes_library /app/bin/R CMD INSTALL -l /app/Modules/Tools/R_cpp_includes_library Rcpp",
+        "R_LIBS=/app/Modules/Tools/R_cpp_includes_library /app/bin/R CMD INSTALL -l /app/Modules/Tools/R_cpp_includes_library RInside"
+      ],
       "sources": [
         {
-          "type": "git",
-          "url": "https://invent.kde.org/qt/qt/qthttpserver.git",
-          "tag": "v6.10.2",
-          "commit": "86b01c42b871a0240862ccbeb6ddc9f43ef483a4"
+          "type": "archive",
+          "url": "https://cran.r-project.org/src/contrib/Rcpp_1.1.2.tar.gz",
+          "sha256": "2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3",
+          "dest": "Rcpp"
+        },
+        {
+          "type": "archive",
+          "url": "https://cran.r-project.org/src/contrib/RInside_0.2.19.tar.gz",
+          "sha256": "0703843a3f1460c571650138e5846d96552d6541766c7df72c609cd3aaca1f24",
+          "dest": "RInside"
         }
       ]
     },
@@ -197,11 +212,13 @@
       "sources": [
         {
           "type": "git",
-          "commit": "0df8a2ddedd186f08a0ecb20c7d0f88db7674e18",
+          "commit": "1204d1892b1233af145bb548fe80719f331ea693",
           "url": "https://github.com/jasp-stats/jasp-desktop.git"
         }
       ],
-      "post-install": ["chmod -R u+w ./"]
+      "post-install": [
+        "chmod -R u+w ./"
+      ]
     }
   ]
 }
